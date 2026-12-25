@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIVA ARCHIVE</title>
+<meta name="description" content="Diva Archive: numaralı parçalardan oluşan kadın giyim arşivi.">
+<meta property="og:title" content="DIVA ARCHIVE">
+<meta property="og:description" content="On numaralı parça.">
+<meta property="og:image" content="https://yigitcanxiety.github.io/diva-archive/img/kutu.jpg">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--celik:#DDE0E4;--galvaniz:#B9BFC7;--siyah:#0C0D10;--kobalt:#1F2BFF;--beyaz:#fff;--c:2px solid var(--siyah);--ust:56px}
+*{box-sizing:border-box;margin:0;border-radius:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--ust)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--celik);color:var(--siyah);font:500 16px/1.45 Archivo,Arial,sans-serif}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--kobalt);outline-offset:-3px}
+.genis{font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.035em}
+h2.genis{line-height:1.04}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+header{position:sticky;top:0;z-index:5;height:var(--ust);display:grid;grid-template-columns:auto 1fr auto auto;background:var(--celik);border-bottom:var(--c)}
+header>*{display:flex;align-items:center;padding:0 20px;border-right:var(--c)}
+header>*:last-child{border:0}
+.marka{font-size:21px}
+nav{gap:28px;font-weight:600}
+nav a:hover,footer a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.anahtar{padding:0}
+.anahtar button{height:100%;padding:0 16px;font-weight:700}
+.anahtar button[aria-pressed=true]{background:var(--siyah);color:var(--beyaz)}
+.sepet-ac{font-weight:700;background:var(--kobalt);color:var(--beyaz)}
+.sepet-ac:hover,.ode:hover{background:var(--siyah)}
+
+.acilis{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:calc(100svh - var(--ust));border-bottom:var(--c)}
+.acilis figure{position:relative;border-right:var(--c);overflow:hidden}
+.acilis figure img{position:absolute;inset:0;object-position:50% 12%}
+.acilis .yan{display:flex;flex-direction:column;justify-content:space-between;gap:28px;container-type:inline-size}
+.acilis h1{font-size:29.5cqw;padding:22px 20px 0}
+.acilis h1 span{display:block}
+.acilis h1 .iki{font-size:.542em;margin-top:.09em}
+.acilis p{max-width:38ch;padding:0 20px;font-size:19px}
+.liste{list-style:none;padding:0;border-top:var(--c)}
+.liste li+li{border-top:var(--c)}
+.liste a{display:grid;grid-template-columns:3.6em 1fr auto;align-items:center;min-height:41px;padding:0 20px;font-weight:600;font-variant-numeric:tabular-nums}
+.liste a:hover,.liste a:focus-visible{background:var(--kobalt);color:var(--beyaz)}
+
+.suz{display:flex;overflow-x:auto;border-bottom:var(--c);scrollbar-width:none}
+.suz button{padding:16px 22px;border-right:var(--c);font-weight:700;white-space:nowrap}
+.suz button[aria-pressed=true]{background:var(--siyah);color:var(--beyaz)}
+
+.katalog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;border-bottom:var(--c);overflow:hidden}
+.parca{background:var(--celik);display:flex;flex-direction:column;box-shadow:0 0 0 2px var(--siyah)}
+.parca[hidden]{display:none}
+.kare{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--galvaniz);width:100%;display:block}
+.kare img{position:absolute;inset:0}
+.kare .b{visibility:hidden}
+.belge .kare .b,.parca.cevir .kare .b{visibility:visible}
+.belge .parca.cevir .kare .b{visibility:hidden}
+@media(hover:hover){.parca .kare:hover .b{visibility:visible}.belge .parca .kare:hover .b{visibility:hidden}}
+.no{position:absolute;left:0;top:0;background:var(--kobalt);color:var(--beyaz);padding:8px 12px 9px;font-size:26px;z-index:1}
+.bilgi{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 16px 12px;font-size:18px}
+.bilgi h3{font-size:18px;font-weight:700}
+.bilgi data{font-weight:700;font-variant-numeric:tabular-nums}
+.bilgi small{font-size:15px;grid-column:1/-1}
+.beden{display:flex;border-top:var(--c);margin-top:auto}
+.beden button{flex:1;min-height:46px;border-right:var(--c);font-weight:600}
+.beden button:hover{background:var(--galvaniz)}
+.beden button[aria-pressed=true]{background:var(--siyah);color:var(--beyaz)}
+.beden .ekle{flex:2.6;background:var(--kobalt);color:var(--beyaz);border:0;font-weight:700}
+.beden .ekle:hover{background:var(--siyah)}
+.beden.eksik button:not(.ekle){box-shadow:inset 0 0 0 3px var(--kobalt)}
+@media(min-width:821px){
+ .katalog:not(.suzuk) .parca:nth-child(-n+2){grid-column:span 2}
+ .katalog:not(.suzuk) .parca:nth-child(-n+2) .kare{aspect-ratio:1/1}
+ .katalog:not(.suzuk) .parca:nth-child(-n+2) img{object-position:50% 8%}
+ .katalog:not(.suzuk) .parca:nth-child(-n+2) .no{font-size:64px;padding:12px 18px 16px}
+}
+
+.kutu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:var(--c)}
+.kutu figure{border-right:var(--c);aspect-ratio:1/1;overflow:hidden}
+.kutu .metin{padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;container-type:inline-size}
+.kutu h2{font-size:12.4cqw}
+.kutu dl{border-top:var(--c)}
+.kutu dl div{display:grid;grid-template-columns:8.5em 1fr;padding:14px 0;border-bottom:var(--c)}
+.kutu dt{font-weight:800}
+
+.kayit{display:grid;grid-template-columns:1fr 1fr;background:var(--kobalt);color:var(--beyaz);border-bottom:var(--c)}
+.kayit h2{font-size:clamp(34px,4.6vw,76px);padding:28px 24px 34px}
+.kayit form{display:grid;grid-template-columns:1fr auto;align-self:end;border-top:2px solid #fff;border-left:2px solid #fff}
+.kayit input{background:none;border:0;padding:22px 20px;min-width:0;font-size:18px}
+.kayit input::placeholder{color:#fff;opacity:.85}
+.kayit input:focus-visible,.kayit button:focus-visible{outline-color:#fff}
+.kayit form button{background:#fff;color:var(--siyah);padding:0 30px;font-weight:700}
+.kayit output{grid-column:1/-1}
+.kayit output:not(:empty){padding:12px 20px;border-top:2px solid #fff}
+
+footer{overflow:hidden}
+footer ul{display:flex;flex-wrap:wrap;gap:10px 32px;list-style:none;padding:20px;font-weight:600}
+footer .dev{font-size:12.5vw;white-space:nowrap;padding:0 14px 10px;letter-spacing:-.045em;font-stretch:100%}
+
+dialog{border:0;border-left:var(--c);padding:0;margin:0 0 0 auto;width:min(460px,100vw);height:100dvh;max-height:none;max-width:none;background:var(--celik);color:var(--siyah)}
+dialog::backdrop{background:rgba(12,13,16,.72)}
+.cek{display:grid;grid-template-rows:auto 1fr auto;height:100%}
+.cek .bas{display:flex;justify-content:space-between;border-bottom:var(--c)}
+.cek h2{font-size:34px;padding:14px 20px}
+.cek .bas button{padding:0 22px;border-left:var(--c);font-weight:700}
+.cek ul{list-style:none;padding:0;overflow:auto}
+.cek li{display:grid;grid-template-columns:84px 1fr auto;border-bottom:var(--c)}
+.cek li img{height:112px;border-right:var(--c)}
+.cek li div{padding:12px 14px}
+.cek li b{display:block}
+.cek li button{padding:0 16px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.cek li.bos{display:block;border:0;padding:24px 20px;font-size:18px}
+.alt p{display:flex;justify-content:space-between;padding:16px 20px;border-top:var(--c);font-size:20px;font-weight:800}
+.ode{width:100%;padding:20px;background:var(--kobalt);color:var(--beyaz);font-weight:700;font-size:18px}
+.ode:disabled{background:var(--galvaniz);color:var(--siyah);cursor:not-allowed}
+
+@media(max-width:1240px){.beden{flex-wrap:wrap}.beden .ekle{flex:1 0 100%;border-top:var(--c)}}
+@media(max-width:820px){
+ header{grid-template-columns:1fr auto auto}nav{display:none}
+ header>*{padding:0 12px}.marka{font-size:16px}.anahtar{padding:0}.anahtar button{padding:0 9px;font-size:14px}.sepet-ac{font-size:14px}
+ .acilis{display:block;min-height:0}
+ .acilis figure{border:0;border-bottom:var(--c);aspect-ratio:1/1}
+ .acilis .yan{gap:18px}.acilis h1{padding:16px 14px 0}.acilis p{padding:0 14px;font-size:17px}
+ .liste a{padding:0 14px;min-height:44px}
+ .katalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .no{font-size:18px;padding:6px 9px}
+ .bilgi{grid-template-columns:1fr;padding:10px;font-size:16px}.bilgi h3{font-size:16px}.bilgi small{display:none}
+ .beden button{min-height:44px}
+ .kutu,.kayit{grid-template-columns:1fr}.kutu figure{border-right:0;border-bottom:var(--c)}
+ .kayit form{border-left:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="marka genis" href="#ust" lang="en">DIVA ARCHIVE</a>
+  <nav aria-label="Ana menü"><a href="#katalog">Parçalar</a><a href="#kutu">Kutu</a><a href="#kayit">Haber al</a></nav>
+  <div class="anahtar" role="group" aria-label="Fotoğraf görünümü"><button data-mod="sahne" aria-pressed="true">Sahne</button><button data-mod="belge" aria-pressed="false">Belge</button></div>
+  <button class="sepet-ac">Sepet&nbsp;<span id="adet">0</span></button>
+</header>
+
+<main id="ust">
+  <section class="acilis">
+    <figure><img src="img/002-sahne.jpg" alt="Çelik arşiv rafları arasında Diva Archive giyen model"></figure>
+    <div class="yan">
+      <h1 class="genis" lang="en"><span>DIVA</span> <span class="iki">ARCHIVE</span></h1>
+      <p>On parça. Her biri bir numara aldı, kutusuna girdi, arşivden çıkmayı bekliyor.</p>
+      <ol class="liste" aria-label="Parça listesi"></ol>
+    </div>
+  </section>
+
+  <div class="suz" id="katalog" role="group" aria-label="Kategori"></div>
+  <section class="katalog" aria-label="Parçalar"></section>
+
+  <section class="kutu" id="kutu">
+    <figure><img src="img/kutu.jpg" alt="Çelik rafta duran Diva Archive kutusu" loading="lazy"></figure>
+    <div class="metin">
+      <h2 class="genis">Kutudan çıkar, sahneye girer</h2>
+      <dl>
+        <div><dt>Numara</dt><dd>Etiketteki numara, sitedeki kayıtla aynıdır.</dd></div>
+        <div><dt>Sahne</dt><dd>Parçayı model üzerinde gösterir.</dd></div>
+        <div><dt>Belge</dt><dd>Aynı parçayı tek başına, flaş altında gösterir.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="kayit" id="kayit">
+    <h2 class="genis">Yeni numara açılınca haber al</h2>
+    <form><label class="gizli" for="eposta">E-posta adresi</label><input id="eposta" type="email" required placeholder="E-posta adresin" autocomplete="email"><button>Haber ver</button><output></output></form>
+  </section>
+</main>
+
+<footer>
+  <ul><li><a href="#katalog">Parçalar</a></li><li><a href="#kutu">Kutu</a></li><li><a href="#kayit">Haber al</a></li></ul>
+  <div class="dev genis" lang="en" aria-hidden="true">DIVA ARCHIVE</div>
+</footer>
+
+<dialog aria-labelledby="sb"><div class="cek">
+  <div class="bas"><h2 class="genis" id="sb">Sepet</h2><button class="kapat">Kapat</button></div>
+  <ul></ul>
+  <div class="alt"><p><span>Toplam</span><span id="toplam"></span></p><button class="ode">Ödemeye geç</button></div>
+</div></dialog>
+
+<script>
+// Fiyatlar ve parça adları örnek; gerçek ürün listesi gelince yalnız bu tablo değişir.
+const G=['XS','S','M','L'],K=['S','M','L'],P=[
+ ['001','Kısa deri ceket','Giyim',8900,'Siyah deri, fermuarlı, güçlü omuz',G],
+ ['002','Smokin ceket','Giyim',7400,'Siyah, saten yaka, tek düğme',G],
+ ['003','Blok çanta','Çanta',6200,'Siyah deri, çelik kilit',['Tek']],
+ ['004','Çelik topuk bot','Ayakkabı',6900,'Siyah deri, sivri burun',['36','37','38','39']],
+ ['005','Sütun elbise','Giyim',5800,'Siyah krep, kare yaka, uzun kol',G],
+ ['006','Anıt palto','Giyim',11900,'Antrasit yün, köşeli omuz',G],
+ ['007','Uzun deri eldiven','Aksesuar',3400,'Siyah deri, dirsek üstü',K],
+ ['008','Tokalı kemer','Aksesuar',2900,'Geniş siyah deri, çelik toka',K],
+ ['009','Sivri yaka gömlek','Giyim',3600,'Beyaz pamuk poplin, sert manşet',G],
+ ['010','Fermuarlı etek','Giyim',4700,'Siyah yün, tek yırtmaç, çelik fermuar',G]];
+const $=(s,k=document)=>k.querySelector(s),$$=(s,k=document)=>[...k.querySelectorAll(s)];
+const tl=n=>n.toLocaleString('tr-TR')+' TL',fareli=matchMedia('(hover:hover)').matches;
+const sepet=[],pencere=$('dialog'),buyuk=$('.acilis img');
+
+$('.liste').innerHTML=P.map(([no,ad,,f])=>`<li><a href="#p${no}" data-no="${no}"><b>${no}</b><span>${ad}</span><span>${tl(f)}</span></a></li>`).join('');
+$('.katalog').innerHTML=P.map(([no,ad,tur,f,ac,b])=>`<article class="parca" id="p${no}" data-tur="${tur}">
+<button class="kare" aria-label="${ad}: öbür fotoğrafı göster"><span class="no genis">${no}</span><img src="img/${no}-sahne.jpg" alt="${ad}, model üzerinde" loading="lazy"><img class="b" src="img/${no}-belge.jpg" alt="${ad}, tek başına" loading="lazy"></button>
+<div class="bilgi"><h3>${ad}</h3><data value="${f}">${tl(f)}</data><small>${ac}</small></div>
+<div class="beden" role="group" aria-label="Beden">${b.map(x=>`<button data-b="${x}" aria-pressed="${b.length==1}">${x}</button>`).join('')}<button class="ekle">Sepete ekle</button></div></article>`).join('');
+$('.suz').innerHTML=['Tümü',...new Set(P.map(p=>p[2]))].map((t,i)=>`<button aria-pressed="${!i}">${t}</button>`).join('');
+
+function suz(t){
+  $('.katalog').classList.toggle('suzuk',t!='Tümü');
+  $$('.suz button').forEach(x=>x.setAttribute('aria-pressed',x.textContent==t));
+  $$('.parca').forEach(p=>p.hidden=t!='Tümü'&&p.dataset.tur!=t);
+}
+$('.suz').onclick=e=>{const b=e.target.closest('button');if(b)suz(b.textContent)};
+$('.liste').onclick=()=>suz('Tümü');
+if(fareli){
+  addEventListener('load',()=>P.forEach(p=>new Image().src=`img/${p[0]}-sahne.jpg`));
+  $('.liste').onmouseover=e=>{const a=e.target.closest('a');if(a)buyuk.src=`img/${a.dataset.no}-sahne.jpg`};
+  $('.liste').onmouseleave=()=>buyuk.src='img/002-sahne.jpg';
+}
+$$('[data-mod]').forEach(b=>b.onclick=()=>{
+  document.body.classList.toggle('belge',b.dataset.mod=='belge');
+  $$('.cevir').forEach(x=>x.classList.remove('cevir'));
+  $$('[data-mod]').forEach(x=>x.setAttribute('aria-pressed',x==b));
+});
+$('.katalog').onclick=e=>{
+  const k=e.target.closest('.parca');if(!k)return;
+  if(e.target.closest('.kare')){if(!fareli||e.detail==0)k.classList.toggle('cevir');return}
+  const b=e.target.closest('button');if(!b)return;
+  const kutu=$('.beden',k),ekle=$('.ekle',k);
+  if(b.dataset.b){$$('[data-b]',k).forEach(x=>x.setAttribute('aria-pressed',x==b));kutu.classList.remove('eksik');ekle.textContent='Sepete ekle';return}
+  const s=$('[data-b][aria-pressed=true]',k);
+  if(!s){kutu.classList.add('eksik');ekle.textContent='Beden seç';return}
+  sepet.push({p:P.find(p=>p[0]==k.id.slice(1)),b:s.dataset.b});ciz();pencere.showModal();
+};
+function ciz(){
+  $('#adet').textContent=sepet.length;
+  $('dialog ul').innerHTML=sepet.length?sepet.map(({p,b},i)=>`<li><img src="img/${p[0]}-belge.jpg" alt=""><div><b>${p[0]} ${p[1]}</b>Beden: ${b}<br>${tl(p[3])}</div><button data-i="${i}" aria-label="${p[1]} parçasını çıkar">Çıkar</button></li>`).join(''):'<li class="bos">Sepetin boş. Bir parçada bedenini seçip ekle.</li>';
+  $('#toplam').textContent=tl(sepet.reduce((t,x)=>t+x.p[3],0));
+  $('.ode').disabled=!sepet.length;$('.ode').textContent='Ödemeye geç';
+}
+$('dialog ul').onclick=e=>{const b=e.target.closest('[data-i]');if(b){sepet.splice(+b.dataset.i,1);ciz()}};
+$('.sepet-ac').onclick=()=>{ciz();pencere.showModal()};
+$('.kapat').onclick=()=>pencere.close();
+pencere.onclick=e=>{if(e.target==pencere)pencere.close()};
+$('.ode').onclick=e=>e.target.textContent='Satış yakında açılıyor';
+$('form').onsubmit=e=>{e.preventDefault();$('output').textContent='Liste henüz açılmadı, adresin kaydedilmedi.'};
+ciz();
+</script>
+</body>
+</html>
