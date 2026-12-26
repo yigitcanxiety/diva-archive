@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DIVAZEN</title>
-<meta name="description" content="Divazen: genç kadın giyimi. Crop, jean, elbise, iç giyim, çanta ve parfüm.">
-<meta property="og:title" content="DIVAZEN">
+<title>DivaZen</title>
+<meta name="description" content="DivaZen: genç kadın giyimi. Crop, jean, elbise, çorap, çanta ve parfüm.">
+<meta property="og:title" content="DivaZen">
 <meta property="og:description" content="Genç kadın giyimi. On beş yeni parça.">
-<meta property="og:image" content="https://yigitcanxiety.github.io/diva-archive/img/013-sahne.jpg">
+<meta property="og:image" content="https://yigitcanxiety.github.io/diva-archive/img/013-sahne-kahve.jpg">
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,6 +25,8 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--kobalt);outline-offset:-3px}
 .genis{font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.035em}
 h2.genis{line-height:1.04}
+.genis[lang=en]{text-transform:none}
+button,a{touch-action:manipulation}
 .gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 header{position:sticky;top:0;z-index:5;height:var(--ust);display:grid;grid-template-columns:auto 1fr auto auto;background:var(--celik);border-bottom:var(--c)}
@@ -68,6 +70,9 @@ nav a:hover,footer a:hover{text-decoration:underline;text-decoration-thickness:2
 .bilgi h3{font-size:18px;font-weight:700}
 .bilgi data{font-weight:700;font-variant-numeric:tabular-nums}
 .bilgi small{font-size:15px;grid-column:1/-1}
+.renk{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:15px;font-weight:600}
+.renk button{width:40px;height:40px;flex:none;border:var(--c)}
+.renk button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--celik),inset 0 0 0 6px var(--siyah)}
 .beden{display:flex;border-top:var(--c);margin-top:auto}
 .beden button{flex:1;min-height:46px;border-right:var(--c);font-weight:600}
 .beden button:hover{background:var(--galvaniz)}
@@ -142,7 +147,7 @@ dialog::backdrop{background:rgba(12,13,16,.72)}
 </head>
 <body>
 <header>
-  <a class="marka genis" href="#ust" lang="en">DIVAZEN</a>
+  <a class="marka genis" href="#ust" lang="en">DivaZen</a>
   <nav aria-label="Ana menü"><a href="#katalog">Parçalar</a><a href="#kutu">Kutu</a><a href="#kayit">Haber al</a></nav>
   <div class="anahtar" role="group" aria-label="Fotoğraf görünümü"><button data-mod="sahne" aria-pressed="true">Sahne</button><button data-mod="belge" aria-pressed="false">Belge</button></div>
   <button class="sepet-ac">Sepet&nbsp;<span id="adet">0</span></button>
@@ -150,10 +155,10 @@ dialog::backdrop{background:rgba(12,13,16,.72)}
 
 <main id="ust">
   <section class="acilis">
-    <figure><img src="img/013-sahne.jpg" alt="Çelik arşiv rafları arasında Divazen giyen model"></figure>
+    <figure><img src="img/013-sahne-kahve.jpg" alt="Çelik arşiv rafları arasında DivaZen giyen model"></figure>
     <div class="yan">
-      <h1 class="genis" lang="en">DIVAZEN</h1>
-      <p>On beş yeni parça: crop, jean, elbise, iç giyim, çanta, parfüm. Numaranı seç, arşivden çıkar.</p>
+      <h1 class="genis" lang="en">DivaZen</h1>
+      <p>On beş yeni parça: crop, jean, elbise, çorap, çanta, parfüm. Numaranı seç, arşivden çıkar.</p>
       <ol class="liste" aria-label="Parça listesi"></ol>
     </div>
   </section>
@@ -162,7 +167,7 @@ dialog::backdrop{background:rgba(12,13,16,.72)}
   <section class="katalog" aria-label="Parçalar"></section>
 
   <section class="kutu" id="kutu">
-    <figure><img src="img/kutu.jpg" alt="Çelik rafta duran Divazen kutusu" loading="lazy"></figure>
+    <figure><img src="img/kutu.jpg" alt="Çelik rafta duran DivaZen kutusu" loading="lazy"></figure>
     <div class="metin">
       <h2 class="genis">Kutudan çıkar, sahneye girer</h2>
       <dl>
@@ -181,7 +186,7 @@ dialog::backdrop{background:rgba(12,13,16,.72)}
 
 <footer>
   <ul><li><a href="#katalog">Parçalar</a></li><li><a href="#kutu">Kutu</a></li><li><a href="#kayit">Haber al</a></li></ul>
-  <div class="dev genis" lang="en" aria-hidden="true">DIVAZEN</div>
+  <div class="dev genis" lang="en" aria-hidden="true">DivaZen</div>
 </footer>
 
 <dialog aria-labelledby="sb"><div class="cek">
@@ -195,16 +200,16 @@ dialog::backdrop{background:rgba(12,13,16,.72)}
 const G=['XS','S','M','L'],K=['S','M','L'],P=[
  ['011','Kutu kesim crop tişört','Üst',449,'Beyaz, kalın pamuk',G],
  ['012','Fitilli crop atlet','Üst',329,'Siyah, geniş askı',G],
- ['013','Korse crop','Üst',649,'Pudra pembe, dikiş hatlı',G],
+ ['013','Korse crop','Üst',649,'Üç renk, dikiş hatlı',G],
  ['014','Denim şort','Alt',599,'Mavi, yüksek bel, kesik paça',G],
  ['015','Polarlı tayt','Alt',399,'Siyah, içi polar, yüksek bel',G],
  ['016','Geniş paça jean','Alt',899,'Açık mavi, yüksek bel',G],
  ['017','Oversize kapüşonlu','Üst',849,'Gri melanj, kalın kumaş',G],
  ['018','Pileli mini etek','Alt',549,'Siyah, geniş kemerli',G],
  ['019','Saten askılı elbise','Elbise',949,'Vişne kırmızısı, midi boy',G],
- ['020','Fitilli çorap, 3 çift','Aksesuar',229,'Beyaz, siyah, pudra',['36-40']],
- ['021','Pamuklu külot, 5 adet','İç giyim',449,'Yüksek bel, beş renk',G],
- ['022','Dikişsiz bralet','İç giyim',349,'Siyah, fitilli, geniş askı',G],
+ ['020','Fitilli çorap, 3 çift','Çorap',229,'Beyaz, siyah, pudra',['36-40']],
+ ['026','Diz üstü çorap','Çorap',189,'Siyah, fitilli pamuk',['36-40']],
+ ['027','Dantelli soket çorap, 2 çift','Çorap',199,'Beyaz ve siyah, dantel kenar',['36-40']],
  ['023','Parfüm','Parfüm',749,'Cam şişe, çelik kapak',['50 ml']],
  ['024','Baget çanta','Çanta',699,'Parlak siyah, kısa askı',['Tek']],
  ['025','Kaşe panço','Dış giyim',1299,'Camel, dik yaka',['Tek']],
@@ -218,15 +223,16 @@ const G=['XS','S','M','L'],K=['S','M','L'],P=[
  ['009','Sivri yaka gömlek','Üst',3600,'Beyaz pamuk poplin, sert manşet',G],
  ['010','Fermuarlı etek','Alt',4700,'Siyah yün, tek yırtmaç, çelik fermuar',G],
  ['003','Blok çanta','Çanta',6200,'Siyah deri, çelik kilit',['Tek']]];
-const tekKare=new Set(['021','022']),foto=(no,t)=>`img/${no}-${tekKare.has(no)?'belge':t}.jpg`;
+const RENK={'013':[['kahve','Açık kahve','#C99F78'],['yesil','Su yeşili','#8FB396'],['mavi','Su mavisi','#8FE3EA']]};
+const foto=(no,t,r=RENK[no]?.[0][0])=>`img/${no}-${t}${r?'-'+r:''}.jpg`;
 const $=(s,k=document)=>k.querySelector(s),$$=(s,k=document)=>[...k.querySelectorAll(s)];
 const tl=n=>n.toLocaleString('tr-TR')+' TL',fareli=matchMedia('(hover:hover)').matches;
 const sepet=[],pencere=$('dialog'),buyuk=$('.acilis img');
 
 $('.liste').innerHTML=P.slice(0,10).map(([no,ad,,f])=>`<li><a href="#p${no}" data-no="${no}"><b>${no}</b><span>${ad}</span><span>${tl(f)}</span></a></li>`).join('');
 $('.katalog').innerHTML=P.map(([no,ad,tur,f,ac,b])=>`<article class="parca" id="p${no}" data-tur="${tur}">
-<button class="kare" aria-label="${ad}: öbür fotoğrafı göster"><span class="no genis">${no}</span><img src="${foto(no,'sahne')}" alt="${ad}${tekKare.has(no)?'':', model üzerinde'}" loading="lazy"><img class="b" src="img/${no}-belge.jpg" alt="${ad}, tek başına" loading="lazy"></button>
-<div class="bilgi"><h3>${ad}</h3><data value="${f}">${tl(f)}</data><small>${ac}</small></div>
+<button class="kare" aria-label="${ad}: öbür fotoğrafı göster"><span class="no genis">${no}</span><img src="${foto(no,'sahne')}" alt="${ad}, model üzerinde" loading="lazy"><img class="b" src="${foto(no,'belge')}" alt="${ad}, tek başına" loading="lazy"></button>
+<div class="bilgi"><h3>${ad}</h3><data value="${f}">${tl(f)}</data><small>${ac}</small>${RENK[no]?`<div class="renk" role="group" aria-label="Renk">${RENK[no].map((x,i)=>`<button data-r="${x[0]}" aria-pressed="${!i}" aria-label="${x[1]}" title="${x[1]}" style="background:${x[2]}"></button>`).join('')}<span>${RENK[no][0][1]}</span></div>`:''}</div>
 <div class="beden" role="group" aria-label="Beden">${b.map(x=>`<button data-b="${x}" aria-pressed="${b.length==1}">${x}</button>`).join('')}<button class="ekle">Sepete ekle</button></div></article>`).join('');
 $('.suz').innerHTML=['Tümü',...new Set(P.map(p=>p[2]))].map((t,i)=>`<button aria-pressed="${!i}">${t}</button>`).join('');
 
@@ -240,7 +246,7 @@ $('.liste').onclick=()=>suz('Tümü');
 if(fareli){
   addEventListener('load',()=>P.slice(0,10).forEach(p=>new Image().src=foto(p[0],'sahne')));
   $('.liste').onmouseover=e=>{const a=e.target.closest('a');if(a)buyuk.src=foto(a.dataset.no,'sahne')};
-  $('.liste').onmouseleave=()=>buyuk.src='img/013-sahne.jpg';
+  $('.liste').onmouseleave=()=>buyuk.src='img/013-sahne-kahve.jpg';
 }
 $$('[data-mod]').forEach(b=>b.onclick=()=>{
   document.body.classList.toggle('belge',b.dataset.mod=='belge');
@@ -251,15 +257,19 @@ $('.katalog').onclick=e=>{
   const k=e.target.closest('.parca');if(!k)return;
   if(e.target.closest('.kare')){if(!fareli||e.detail==0)k.classList.toggle('cevir');return}
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.r){
+    const no=k.id.slice(1),r=b.dataset.r,[x,y]=$$('.kare img',k);
+    $$('[data-r]',k).forEach(z=>z.setAttribute('aria-pressed',z==b));$('.renk span',k).textContent=b.title;
+    x.src=foto(no,'sahne',r);y.src=foto(no,'belge',r);return}
   const kutu=$('.beden',k),ekle=$('.ekle',k);
   if(b.dataset.b){$$('[data-b]',k).forEach(x=>x.setAttribute('aria-pressed',x==b));kutu.classList.remove('eksik');ekle.textContent='Sepete ekle';return}
   const s=$('[data-b][aria-pressed=true]',k);
   if(!s){kutu.classList.add('eksik');ekle.textContent='Beden seç';return}
-  sepet.push({p:P.find(p=>p[0]==k.id.slice(1)),b:s.dataset.b});ciz();pencere.showModal();
+  sepet.push({p:P.find(p=>p[0]==k.id.slice(1)),b:s.dataset.b,r:RENK[k.id.slice(1)]?.find(x=>x[0]==$('[data-r][aria-pressed=true]',k).dataset.r)});ciz();pencere.showModal();
 };
 function ciz(){
   $('#adet').textContent=sepet.length;
-  $('dialog ul').innerHTML=sepet.length?sepet.map(({p,b},i)=>`<li><img src="img/${p[0]}-belge.jpg" alt=""><div><b>${p[0]} ${p[1]}</b>Beden: ${b}<br>${tl(p[3])}</div><button data-i="${i}" aria-label="${p[1]} parçasını çıkar">Çıkar</button></li>`).join(''):'<li class="bos">Sepetin boş. Bir parçada bedenini seçip ekle.</li>';
+  $('dialog ul').innerHTML=sepet.length?sepet.map(({p,b,r},i)=>`<li><img src="${foto(p[0],'belge',r?.[0])}" alt=""><div><b>${p[0]} ${p[1]}</b>${r?`Renk: ${r[1]}<br>`:''}Beden: ${b}<br>${tl(p[3])}</div><button data-i="${i}" aria-label="${p[1]} parçasını çıkar">Çıkar</button></li>`).join(''):'<li class="bos">Sepetin boş. Bir parçada bedenini seçip ekle.</li>';
   $('#toplam').textContent=tl(sepet.reduce((t,x)=>t+x.p[3],0));
   $('.ode').disabled=!sepet.length;$('.ode').textContent='Ödemeye geç';
 }
