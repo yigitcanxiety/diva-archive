@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DIVA ARCHIVE</title>
-<meta name="description" content="Diva Archive: numaralı parçalardan oluşan kadın giyim arşivi.">
+<meta name="description" content="Diva Archive: genç kadın giyimi. Crop, jean, elbise, iç giyim, çanta ve parfüm.">
 <meta property="og:title" content="DIVA ARCHIVE">
-<meta property="og:description" content="On numaralı parça.">
-<meta property="og:image" content="https://yigitcanxiety.github.io/diva-archive/img/kutu.jpg">
+<meta property="og:description" content="Genç kadın giyimi. On beş yeni parça.">
+<meta property="og:image" content="https://yigitcanxiety.github.io/diva-archive/img/013-sahne.jpg">
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,6 +77,8 @@ nav a:hover,footer a:hover{text-decoration:underline;text-decoration-thickness:2
 .beden .ekle{flex:2.6;background:var(--kobalt);color:var(--beyaz);border:0;font-weight:700}
 .beden .ekle:hover{background:var(--siyah)}
 .beden.eksik button:not(.ekle){box-shadow:inset 0 0 0 3px var(--kobalt)}
+.katalog:not(.suzuk) .parca:last-child{grid-column:span 2}
+.katalog:not(.suzuk) .parca:last-child .kare{aspect-ratio:3/2}
 @media(min-width:821px){
  .katalog:not(.suzuk) .parca:nth-child(-n+2){grid-column:span 2}
  .katalog:not(.suzuk) .parca:nth-child(-n+2) .kare{aspect-ratio:1/1}
@@ -150,10 +152,10 @@ dialog::backdrop{background:rgba(12,13,16,.72)}
 
 <main id="ust">
   <section class="acilis">
-    <figure><img src="img/002-sahne.jpg" alt="Çelik arşiv rafları arasında Diva Archive giyen model"></figure>
+    <figure><img src="img/013-sahne.jpg" alt="Çelik arşiv rafları arasında Diva Archive giyen model"></figure>
     <div class="yan">
       <h1 class="genis" lang="en"><span>DIVA</span> <span class="iki">ARCHIVE</span></h1>
-      <p>On parça. Her biri bir numara aldı, kutusuna girdi, arşivden çıkmayı bekliyor.</p>
+      <p>On beş yeni parça: crop, jean, elbise, iç giyim, çanta, parfüm. Numaranı seç, arşivden çıkar.</p>
       <ol class="liste" aria-label="Parça listesi"></ol>
     </div>
   </section>
@@ -193,23 +195,39 @@ dialog::backdrop{background:rgba(12,13,16,.72)}
 <script>
 // Fiyatlar ve parça adları örnek; gerçek ürün listesi gelince yalnız bu tablo değişir.
 const G=['XS','S','M','L'],K=['S','M','L'],P=[
- ['001','Kısa deri ceket','Giyim',8900,'Siyah deri, fermuarlı, güçlü omuz',G],
- ['002','Smokin ceket','Giyim',7400,'Siyah, saten yaka, tek düğme',G],
- ['003','Blok çanta','Çanta',6200,'Siyah deri, çelik kilit',['Tek']],
+ ['011','Kutu kesim crop tişört','Üst',449,'Beyaz, kalın pamuk',G],
+ ['012','Fitilli crop atlet','Üst',329,'Siyah, geniş askı',G],
+ ['013','Korse crop','Üst',649,'Pudra pembe, dikiş hatlı',G],
+ ['014','Denim şort','Alt',599,'Mavi, yüksek bel, kesik paça',G],
+ ['015','Polarlı tayt','Alt',399,'Siyah, içi polar, yüksek bel',G],
+ ['016','Geniş paça jean','Alt',899,'Açık mavi, yüksek bel',G],
+ ['017','Oversize kapüşonlu','Üst',849,'Gri melanj, kalın kumaş',G],
+ ['018','Pileli mini etek','Alt',549,'Siyah, geniş kemerli',G],
+ ['019','Saten askılı elbise','Elbise',949,'Vişne kırmızısı, midi boy',G],
+ ['020','Fitilli çorap, 3 çift','Aksesuar',229,'Beyaz, siyah, pudra',['36-40']],
+ ['021','Pamuklu külot, 5 adet','İç giyim',449,'Yüksek bel, beş renk',G],
+ ['022','Dikişsiz bralet','İç giyim',349,'Siyah, fitilli, geniş askı',G],
+ ['023','Parfüm','Parfüm',749,'Cam şişe, çelik kapak',['50 ml']],
+ ['024','Baget çanta','Çanta',699,'Parlak siyah, kısa askı',['Tek']],
+ ['025','Kaşe panço','Dış giyim',1299,'Camel, dik yaka',['Tek']],
+ ['001','Kısa deri ceket','Dış giyim',8900,'Siyah deri, fermuarlı, güçlü omuz',G],
+ ['002','Smokin ceket','Dış giyim',7400,'Siyah, saten yaka, tek düğme',G],
  ['004','Çelik topuk bot','Ayakkabı',6900,'Siyah deri, sivri burun',['36','37','38','39']],
- ['005','Sütun elbise','Giyim',5800,'Siyah krep, kare yaka, uzun kol',G],
- ['006','Anıt palto','Giyim',11900,'Antrasit yün, köşeli omuz',G],
+ ['005','Sütun elbise','Elbise',5800,'Siyah krep, kare yaka, uzun kol',G],
+ ['006','Anıt palto','Dış giyim',11900,'Antrasit yün, köşeli omuz',G],
  ['007','Uzun deri eldiven','Aksesuar',3400,'Siyah deri, dirsek üstü',K],
  ['008','Tokalı kemer','Aksesuar',2900,'Geniş siyah deri, çelik toka',K],
- ['009','Sivri yaka gömlek','Giyim',3600,'Beyaz pamuk poplin, sert manşet',G],
- ['010','Fermuarlı etek','Giyim',4700,'Siyah yün, tek yırtmaç, çelik fermuar',G]];
+ ['009','Sivri yaka gömlek','Üst',3600,'Beyaz pamuk poplin, sert manşet',G],
+ ['010','Fermuarlı etek','Alt',4700,'Siyah yün, tek yırtmaç, çelik fermuar',G],
+ ['003','Blok çanta','Çanta',6200,'Siyah deri, çelik kilit',['Tek']]];
+const tekKare=new Set(['021','022']),foto=(no,t)=>`img/${no}-${tekKare.has(no)?'belge':t}.jpg`;
 const $=(s,k=document)=>k.querySelector(s),$$=(s,k=document)=>[...k.querySelectorAll(s)];
 const tl=n=>n.toLocaleString('tr-TR')+' TL',fareli=matchMedia('(hover:hover)').matches;
 const sepet=[],pencere=$('dialog'),buyuk=$('.acilis img');
 
-$('.liste').innerHTML=P.map(([no,ad,,f])=>`<li><a href="#p${no}" data-no="${no}"><b>${no}</b><span>${ad}</span><span>${tl(f)}</span></a></li>`).join('');
+$('.liste').innerHTML=P.slice(0,10).map(([no,ad,,f])=>`<li><a href="#p${no}" data-no="${no}"><b>${no}</b><span>${ad}</span><span>${tl(f)}</span></a></li>`).join('');
 $('.katalog').innerHTML=P.map(([no,ad,tur,f,ac,b])=>`<article class="parca" id="p${no}" data-tur="${tur}">
-<button class="kare" aria-label="${ad}: öbür fotoğrafı göster"><span class="no genis">${no}</span><img src="img/${no}-sahne.jpg" alt="${ad}, model üzerinde" loading="lazy"><img class="b" src="img/${no}-belge.jpg" alt="${ad}, tek başına" loading="lazy"></button>
+<button class="kare" aria-label="${ad}: öbür fotoğrafı göster"><span class="no genis">${no}</span><img src="${foto(no,'sahne')}" alt="${ad}${tekKare.has(no)?'':', model üzerinde'}" loading="lazy"><img class="b" src="img/${no}-belge.jpg" alt="${ad}, tek başına" loading="lazy"></button>
 <div class="bilgi"><h3>${ad}</h3><data value="${f}">${tl(f)}</data><small>${ac}</small></div>
 <div class="beden" role="group" aria-label="Beden">${b.map(x=>`<button data-b="${x}" aria-pressed="${b.length==1}">${x}</button>`).join('')}<button class="ekle">Sepete ekle</button></div></article>`).join('');
 $('.suz').innerHTML=['Tümü',...new Set(P.map(p=>p[2]))].map((t,i)=>`<button aria-pressed="${!i}">${t}</button>`).join('');
@@ -222,9 +240,9 @@ function suz(t){
 $('.suz').onclick=e=>{const b=e.target.closest('button');if(b)suz(b.textContent)};
 $('.liste').onclick=()=>suz('Tümü');
 if(fareli){
-  addEventListener('load',()=>P.forEach(p=>new Image().src=`img/${p[0]}-sahne.jpg`));
-  $('.liste').onmouseover=e=>{const a=e.target.closest('a');if(a)buyuk.src=`img/${a.dataset.no}-sahne.jpg`};
-  $('.liste').onmouseleave=()=>buyuk.src='img/002-sahne.jpg';
+  addEventListener('load',()=>P.slice(0,10).forEach(p=>new Image().src=foto(p[0],'sahne')));
+  $('.liste').onmouseover=e=>{const a=e.target.closest('a');if(a)buyuk.src=foto(a.dataset.no,'sahne')};
+  $('.liste').onmouseleave=()=>buyuk.src='img/013-sahne.jpg';
 }
 $$('[data-mod]').forEach(b=>b.onclick=()=>{
   document.body.classList.toggle('belge',b.dataset.mod=='belge');
